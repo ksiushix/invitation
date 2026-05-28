@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K & A | Our Special Day</title>
+    
+    <!-- Подключаем современные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --gold: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --text: #2c3e50;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section - Полноэкранная */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1.5s ease;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+        
+        .hero .date {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+        }
+        
+        .hero .date i {
+            margin-right: 10px;
+            color: var(--gold);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Навигация - фиксированная */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 50px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        nav.visible {
+            transform: translateY(0);
+        }
+        
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a i {
+            font-size: 1rem;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a:hover i {
+            transform: scale(1.2);
+            transition: transform 0.3s;
+        }
+        
+        /* Таймер - полная ширина */
+        .countdown-section {
+            background: var(--dark);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .countdown-section h2 i {
+            color: var(--gold);
+            margin-right: 15px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .time-block {
+            min-width: 150px;
+            position: relative;
+        }
+        
+        .time-block i {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--gold);
+            opacity: 0.7;
+        }
+        
+        .time {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            display: block;
+            color: var(--gold);
+        }
+        
+        .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+        
+        /* Секция с контентом - разделена на две колонки */
+        .split-section {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .split-section.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .split-content,
+        .split-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .split-content {
+            padding: 80px;
+            background: white;
+        }
+        
+        .split-content-inner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        .split-content-inner h2 i {
+            color: var(--accent);
+            margin-right: 15px;
+        }
+        
+        .split-content-inner p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .split-image {
+            background: url('imagesmain.jpg') center/cover;
+            position: relative;
+        }
+        
+        
+        /* Детали события - карточки на всю ширину */
+        .details-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .detail-card {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #e74c3c, #f39c12);
+            background-size: 300% 100%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .icon-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-card:nth-child(2) .icon-circle,
+        .detail-card:nth-child(4) .icon-circle {
+            background: linear-gradient(135deg, #e74c3c 0%, #f39c12 100%);
+        }
+        
+        .detail-card:hover .icon-circle {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .icon-circle i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .detail-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .detail-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        /* Галерея - масонри на всю ширину */
+        .gallery-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .gallery-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .gallery-header h2 i {
+            color: var(--accent);
+            margin-right: 15px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+        
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+        
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: 1/2;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+        }
+        
+        .gallery-overlay i {
+            margin-right: 10px;
+            color: var(--gold);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Секция про подарки */
+       .gifts-section {
+    padding: 100px 50px;
+    background: linear-gradient(135deg, #faf3e0 0%, #eae0d5 100%);
+    text-align: center;
+}
+
+/* Текст оставить белым */
+        
+        .gifts-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .gifts-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+        
+        .gifts-header h2 i {
+            margin-right: 15px;
+        }
+        
+        .gifts-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gifts-content p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+        
+        .gift-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .gift-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px 20px;
+            border-radius: 10px;
+            border: 2px solid rgb(0 0 0);
+            transition: all 0.3s;
+        }
+        
+        .gift-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .gift-item i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .gift-item h4 {
+            font-size: 1.2rem;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        
+        .gift-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* RSVP форма - полная ширина с фоном */
+        .rsvp-section {
+            padding: 100px 50px;
+            background: url('https://images.unsplash.com/photo-1464047736614-af63643285bf?ixlib=rb-4.0.3') center/cover;
+            position: relative;
+        }
+        
+        .rsvp-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .rsvp-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .rsvp-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .rsvp-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .rsvp-header h2 i {
+            color: var(--accent);
+            margin-right: 15px;
+        }
+        
+        .rsvp-form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            z-index: 1;
+        }
+        
+        .rsvp-form input,
+        .rsvp-form select,
+        .rsvp-form textarea {
+            padding: 18px 18px 18px 50px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            background: white;
+            width: 100%;
+        }
+        
+        .rsvp-form select,
+        .rsvp-form textarea {
+            padding-left: 50px;
+        }
+        
+        .rsvp-form input:focus,
+        .rsvp-form select:focus,
+        .rsvp-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .rsvp-form input:focus + i,
+        .rsvp-form select:focus ~ i,
+        .rsvp-form textarea:focus ~ i {
+            color: var(--accent);
+        }
+        
+        .rsvp-form button {
+            grid-column: span 2;
+            padding: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .rsvp-form button:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .rsvp-form button i {
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 50px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+        
+        footer .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        footer h3 i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+        
+        footer p i {
+            margin-right: 10px;
+            color: var(--gold);
+        }
+        
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero .date {
+                font-size: 1rem;
+            }
+            
+            nav {
+                padding: 15px 20px;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav a {
+                font-size: 0.75rem;
+                gap: 5px;
+            }
+            
+            nav a i {
+                font-size: 0.9rem;
+            }
+            
+            .split-section {
+                flex-direction: column !important;
+            }
+            
+            .split-content {
+                padding: 50px 30px;
+            }
+            
+            .split-image {
+                min-height: 400px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+            
+            .details-section,
+            .gifts-section,
+            .rsvp-section {
+                padding: 60px 20px;
+            }
+            
+            .detail-card,
+            .gifts-content {
+                padding: 30px;
+            }
+            
+            .form-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .rsvp-form button {
+                grid-column: span 1;
+            }
+            
+            .countdown {
+                gap: 20px;
+            }
+            
+            .time-block {
+                min-width: 80px;
+            }
+            
+            .time {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-header h2,
+            .gifts-header h2,
+            .rsvp-header h2,
+            .split-content-inner h2 {
+                font-size: 2.5rem;
+            }
+            
+            .gift-suggestions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Анимации при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Параллакс эффект для hero */
+        .parallax {
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav id="navbar">
+        <a href="#home"><i class="fas fa-home"></i> Главная</a>
+        <a href="#about"><i class="fas fa-heart"></i> О нас</a>
+        <a href="#details"><i class="fas fa-info-circle"></i> Детали</a>
+        <a href="#gallery"><i class="fas fa-images"></i> Галерея</a>
+        <a href="#gifts"><i class="fas fa-gift"></i> Подарки</a>
+        <a href="#rsvp"><i class="fas fa-envelope"></i> Ответить</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero parallax">
+        <div class="hero-content">
+            <h1>Ксюша & Андрей</h1>
+            <p class="date"><i class="far fa-calendar-alt"></i>01 АВГУСТА 2026</p>
+            <p style="font-size: 1.2rem; font-weight: 300;">Приглашаем вас отпраздновать с нами</p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Таймер -->
+    <section class="countdown-section">
+        <div class="reveal">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px;">
+                <i class="fas fa-hourglass-half"></i>До встречи осталось
+            </h2>
+            <div class="countdown">
+                <div class="time-block">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="days" class="time">00</span>
+                    <span class="label">дней</span>
+                </div>
+                <div class="time-block">
+                    <i class="fas fa-clock"></i>
+                    <span id="hours" class="time">00</span>
+                    <span class="label">часов</span>
+                </div>
+                <div class="time-block">
+                    <i class="far fa-clock"></i>
+                    <span id="minutes" class="time">00</span>
+                    <span class="label">минут</span>
+                </div>
+                <div class="time-block">
+                    <i class="fas fa-stopwatch"></i>
+                    <span id="seconds" class="time">00</span>
+                    <span class="label">секунд</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас - Split Section -->
+    <section id="about" class="split-section">
+        <div class="split-content reveal">
+            <div class="split-content-inner">
+                <h2><i class="fas fa-book-open"></i>Наша История</h2>
+                <p>Мы познакомились шесть лет назад. То, что началось как случайное знакомство, переросло в настоящую любовь.</p>
+                <p>Недавно мы официально стали семьёй, и теперь хотим отметить это событие в кругу самых близких людей. Будем рады разделить с вами нашу радость!</p>
+            </div>
+        </div>
+        <div class="split-image"></div>
+    </section>
+
+    <!-- Детали события -->
+    <section id="details" class="details-section">
+        <div class="details-grid reveal">
+            <div class="detail-card">
+                <div class="icon-wrapper">
+                    <div class="icon-circle">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <h3>Когда</h3>
+                <p>01 агуста 2026<br>Суббота<br>Начало в 14:00</p>
+            </div>
+            
+            <div class="detail-card">
+                <div class="icon-wrapper">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <h3>Где</h3>
+                <p>Ресторан "Банкет-холл"<br>ул. Советская, д. 127Б<br>Кобрин</p>
+            </div>
+            
+            <div class="detail-card">
+                <div class="icon-wrapper">
+                    <div class="icon-circle">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <h3>Дресс-код</h3>
+                <p>Свободный</p>
+            </div>
+            
+            
+               
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="gallery-section">
+        <div class="gallery-header reveal">
+            <h2><i class="fas fa-camera-retro"></i>Наши моменты</h2>
+            <p style="font-size: 1.2rem; color: #666;">Шесть лет любви и счастья</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="imageone.jpg" alt="">
+                <div class="gallery-overlay">
+                  <p><i class="fas fa-heart"></i>2025</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="imagefive.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-heart"></i>2022</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="imagethree.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-ring"></i>2024</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="imagetwo.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-smile"></i>2023</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="imagesix.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-hands-helping"></i>2024</p>
+                </div>
+				 </div>
+            <div class="gallery-item">
+                <img src="imageseven.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-ring"></i>2022</p>
+                </div>
+				 </div>
+            <div class="gallery-item">
+                <img src="imagefour.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-ring"></i>2023</p>
+                </div>
+				 </div>
+            <div class="gallery-item">
+                <img src="imageeight.jpg" alt="">
+                <div class="gallery-overlay">
+                    <p><i class="fas fa-ring"></i>2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция про подарки -->
+    <section id="gifts" class="gifts-section">
+        <div class="gifts-container reveal">
+            <div class="gifts-header">
+                <h2><i class="fas fa-gift"></i>О подарках</h2>
+            </div>
+            
+            <div class="gifts-content">
+                <p>Ваше присутствие — самый важный подарок для нас!</p>
+                <p>Но если вы хотите сделать нам приятное, мы будем рады:</p>
+                
+                <div class="gift-suggestions">
+                    <div class="gift-item">
+                        <i class="fas fa-wine-bottle"></i>
+                        <h4>Напитки</h4>
+                        <p>Бутылочка любого напитка</p>
+                    </div>
+                    <div class="gift-item">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h4>Сертификаты</h4>
+                        <p>Подарочные сертификаты в любимые места</p>
+                    </div>
+                    
+                </div>
+                
+                <p style="margin-top: 30px; font-size: 1.1rem; opacity: 0.9;">
+                    <i class="fas fa-heart" style="color: var(--gold); margin-right: 10px;"></i>
+                    Цветы быстро увядают, а ваше внимание останется с нами навсегда!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3><i class="fas fa-heart"></i>До встречи!</h3>
+            <p><i class="fas fa-phone-alt"></i>По всем вопросам: +375 (25) 662-31-22 или +375 (33) 608-45-63</p>
+            <div class="social-links">
+                <a href="mailto:oksana.babchuk.2004@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            
+                <a href="https://t.me/ksiushix" title="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://instagram.com/ksiushix" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Показать навигацию при скролле
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+        
+        // Таймер
+        const eventDate = new Date('2026-08-01T14:00:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Reveal анимация при скролле
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', reveal);
+        reveal();
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
